@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - TF_CPP_MIN_LOG_LEVEL=3    # TensorFlow log gürültüsünü azalt
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+# Ölçekleme demosu için:
+#   docker compose up --scale api=3
+#
+# NOT: Çoklu instance'ta port çakışması olur.
+# Gerçek ölçekleme için nginx veya traefik gibi bir load balancer gerekir.
+# AWS'te bunu ALB (Application Load Balancer) yapar.
