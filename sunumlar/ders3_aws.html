@@ -350,7 +350,7 @@ ECR_URI=<span class="str">"$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"</span>
       </div>
       <div class="box yellow" style="font-size:0.95em">
         <strong>Environment Variables:</strong><br>
-        <code>MODEL_PATH = /app/menu_mobilenet_model.h5</code><br>
+        <code>MODEL_PATH = /app/classifier_model.h5</code><br>
         <code>AWS_REGION = eu-central-1</code><br>
         <code>S3_BUCKET = my-images-bucket</code>
       </div>
@@ -370,7 +370,7 @@ ECR_URI=<span class="str">"$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"</span>
       {"containerPort": 8080, "protocol": "tcp"}
     ],
     "environment": [
-      {"name":"MODEL_PATH","value":"/app/menu_mobilenet_model.h5"},
+      {"name":"MODEL_PATH","value":"/app/classifier_model.h5"},
       {"name":"AWS_REGION","value":"eu-central-1"},
       {"name":"S3_BUCKET","value":"my-images-bucket"}
     ]
